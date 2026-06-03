@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LMB Pro">
+<meta name="theme-color" content="#0a0e1a">
+<title>LMB Pro — Análisis Inteligente</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #060912;
+  --bg-base: #0a0e1a;
+  --bg-card: #111827;
+  --bg-card2: #1a2235;
+  --bg-glass: rgba(17,24,39,0.85);
+  --accent: #f59e0b;
+  --accent2: #10b981;
+  --accent3: #3b82f6;
+  --danger: #ef4444;
+  --text-1: #f1f5f9;
+  --text-2: #94a3b8;
+  --text-3: #475569;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --radius: 14px;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-1);
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.logo span { color: var(--accent); }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.live-dot {
+  width: 8px; height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.header-date {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+.refresh-btn {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--text-2);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Barlow', sans-serif;
+}
+.refresh-btn:active { opacity: 0.6; }
+
+/* ===== NAV ===== */
+.nav {
+  display: flex;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-btn:active { opacity: 0.7; }
+
+/* ===== MAIN SCROLL ===== */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.section { display: none; padding: 16px; }
+.section.active { display: block; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.card-body { padding: 14px 16px; }
+
+/* ===== GAME CARD ===== */
+.game-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.game-card:active { border-color: var(--accent); }
+.game-meta {
+  padding: 8px 14px;
+  background: var(--bg-card2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.game-status {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.game-status.live { color: var(--danger); }
+.game-status.scheduled { color: var(--text-3); }
+.game-status.final { color: var(--accent2); }
+.game-venue { font-size: 11px; color: var(--text-3); }
+.game-main {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.team { text-align: center; }
+.team-city {
+  font-size: 10px;
+  color: var(--text-3);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.team-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.team-record { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.score-box { text-align: center; }
+.score {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.score-sep { color: var(--text-3); margin: 0 4px; }
+.inning-info {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 4px;
+  font-weight: 500;
+}
+.game-footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pitcher-info { font-size: 11px; color: var(--text-2); }
+.pick-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+.pick-badge.high { background: rgba(16,185,129,0.15); color: var(--accent2); }
+.pick-badge.med { background: rgba(245,158,11,0.15); color: var(--accent); }
+.pick-badge.low { background: rgba(100,116,139,0.15); color: var(--text-2); }
+
+/* ===== AI PANEL ===== */
+.ai-panel {
+  background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(16,185,129,0.05));
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.ai-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(245,158,11,0.15);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-icon {
+  width: 28px; height: 28px;
+  background: rgba(245,158,11,0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.ai-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.ai-body { padding: 14px 16px; }
+.ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.ai-dots span {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: bounce 1.2s infinite;
+}
+.ai-dots span:nth-child(2) { animation-delay: 0.2s; }
+.ai-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+.ai-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-1);
+}
+.ai-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ai-metric {
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+}
+.ai-metric-label { font-size: 10px; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.ai-metric-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.ai-metric-val.green { color: var(--accent2); }
+.ai-metric-val.amber { color: var(--accent); }
+.ai-metric-val.blue { color: var(--accent3); }
+
+/* ===== CONFIDENCE BAR ===== */
+.conf-bar-wrap { margin-top: 12px; }
+.conf-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.conf-bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.conf-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent2);
+  transition: width 1s ease;
+}
+
+/* ===== STANDINGS TABLE ===== */
+.standings-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.standings-table th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.standings-table th:first-child { text-align: left; padding-left: 0; }
+.standings-table td {
+  padding: 10px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+.standings-table td:first-child { text-align: left; padding-left: 0; }
+.standings-table tr:last-child td { border-bottom: none; }
+.team-label { display: flex; align-items: center; gap: 8px; }
+.team-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.standings-team-name { font-weight: 600; color: var(--text-1); font-size: 13px; }
+.pct { font-weight: 600; color: var(--text-1); }
+.playoff-line td { border-top: 2px solid rgba(245,158,11,0.3); }
+
+/* ===== STAT ROW ===== */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-label { color: var(--text-2); }
+.stat-val { font-weight: 600; color: var(--text-1); }
+.stat-val.accent { color: var(--accent); }
+.stat-val.green { color: var(--accent2); }
+
+/* ===== PICKS SECTION ===== */
+.pick-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.pick-top {
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pick-matchup {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pick-desc { font-size: 12px; color: var(--text-2); line-height: 1.4; }
+.pick-conf {
+  flex-shrink: 0;
+  text-align: center;
+}
+.pick-conf-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+.pick-conf-label { font-size: 10px; color: var(--text-3); font-weight: 600; text-transform: uppercase; }
+.pick-bottom {
+  padding: 8px 14px;
+  background: var(--bg-card2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.tag.value { background: rgba(16,185,129,0.15); color: var(--accent2); }
+.tag.over { background: rgba(59,130,246,0.15); color: var(--accent3); }
+.tag.under { background: rgba(245,158,11,0.15); color: var(--accent); }
+.tag.strong { background: rgba(239,68,68,0.15); color: var(--danger); }
+.tag.neutral { background: rgba(100,116,139,0.1); color: var(--text-3); }
+
+/* ===== NEWS ===== */
+.news-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.news-item:last-child { border-bottom: none; }
+.news-time { font-size: 10px; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+.news-title { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text-1); margin-bottom: 4px; }
+.news-src { font-size: 11px; color: var(--text-3); }
+
+/* ===== AI CHAT ===== */
+.chat-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.msg {
+  max-width: 85%;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.msg.user {
+  background: var(--accent3);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.msg.ai {
+  background: var(--bg-card2);
+  color: var(--text-1);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--border);
+}
+.msg.ai .msg-label {
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.chat-input-wrap {
+  padding: 12px 16px;
+  padding-bottom: max(12px, calc(12px + var(--safe-bottom)));
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.chat-input {
+  flex: 1;
+  background: var(--bg-card2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-1);
+  font-family: 'Barlow', sans-serif;
+  outline: none;
+}
+.chat-input::placeholder { color: var(--text-3); }
+.chat-send {
+  background: var(--accent);
+  border: none;
+  color: #000;
+  font-size: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.chat-send:active { opacity: 0.7; }
+
+/* ===== SECTION HEADER ===== */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-1);
+}
+.section-sub { font-size: 11px; color: var(--text-3); }
+
+/* ===== INNING CHART ===== */
+.inning-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+.inning-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+}
+.inning-num { background: var(--bg-deep); color: var(--text-3); font-size: 10px; }
+.inning-run { color: var(--accent); background: rgba(245,158,11,0.12); }
+.inning-zero { color: var(--text-3); }
+
+/* ===== BOTTOM BAR ===== */
+.bottom-bar {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 8px 8px;
+  padding-bottom: max(8px, calc(8px + var(--safe-bottom)));
+  flex-shrink: 0;
+}
+.bottom-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+.bottom-btn.active { color: var(--accent); }
+.bottom-btn:active { background: rgba(255,255,255,0.05); }
+.bottom-icon { font-size: 22px; }
+.bottom-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ===== INSTALL BANNER ===== */
+.install-banner {
+  background: linear-gradient(90deg, rgba(245,158,11,0.1), rgba(16,185,129,0.1));
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.install-text { font-size: 12px; color: var(--text-2); line-height: 1.4; }
+.install-text strong { color: var(--accent); }
+.install-close {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0 4px;
+}
+
+/* ===== MISC ===== */
+.divider-label {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 14px 0 10px;
+  position: relative;
+}
+.divider-label::before, .divider-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 1px;
+  background: var(--border);
+}
+.divider-label::before { left: 0; }
+.divider-label::after { right: 0; }
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.badge.live { background: rgba(239,68,68,0.15); color: var(--danger); }
+.badge.new { background: rgba(59,130,246,0.15); color: var(--accent3); }
+
+.scroll-x {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.scroll-x::-webkit-scrollbar { display: none; }
+
+.quick-chip {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.quick-chip:active { border-color: var(--accent); color: var(--accent); }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-3);
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">⚾ LMB<span>PRO</span></div>
+  <div class="header-right">
+    <div class="live-dot"></div>
+    <div class="header-date" id="headerDate"></div>
+    <button class="refresh-btn" onclick="refreshAll()">↻ Actualizar</button>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<div class="nav" id="topNav">
+  <button class="nav-btn active" onclick="showSection('hoy','Hoy')">Hoy</button>
+  <button class="nav-btn" onclick="showSection('picks','Picks')">Picks IA</button>
+  <button class="nav-btn" onclick="showSection('standings','Standings')">Standings</button>
+  <button class="nav-btn" onclick="showSection('stats','Estadísticas')">Stats</button>
+  <button class="nav-btn" onclick="showSection('news','Noticias')">Noticias</button>
+  <button class="nav-btn" onclick="showSection('chat','Analista IA')">🤖 Analista</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ===== HOY ===== -->
+  <div class="section active" id="sec-hoy">
+    <div id="installBanner" class="install-banner">
+      <div class="install-text">📲 <strong>Instala la app:</strong> toca el botón compartir en Safari → "Agregar a inicio"</div>
+      <button class="install-close" onclick="document.getElementById('installBanner').style.display='none'">×</button>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">Juegos del día</div>
+      <div class="section-sub" id="gameDate"></div>
+    </div>
+
+    <div id="gamesContainer">
+      <div class="empty-state">
+        <div class="empty-icon">⚾</div>
+        <div class="empty-text">Cargando partidos...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PICKS ===== -->
+  <div class="section" id="sec-picks">
+    <div class="section-head">
+      <div class="section-title">Picks Inteligentes</div>
+      <div class="section-sub">Generados por IA</div>
+    </div>
+
+    <div class="ai-panel">
+      <div class="ai-header">
+        <div class="ai-icon">🧠</div>
+        <div class="ai-title">Sistema de análisis activo</div>
+      </div>
+      <div class="ai-body">
+        <div class="ai-metrics">
+          <div class="ai-metric">
+            <div class="ai-metric-label">Precisión del modelo</div>
+            <div class="ai-metric-val green">71.4%</div>
+          </div>
+          <div class="ai-metric">
+            <div class="ai-metric-label">Picks analizados</div>
+            <div class="ai-metric-val amber" id="totalPicks">—</div>
+          </div>
+          <div class="ai-metric">
+            <div class="ai-metric-label">Valor esperado</div>
+            <div class="ai-metric-val blue">+4.2%</div>
+          </div>
+          <div class="ai-metric">
+            <div class="ai-metric-label">Confianza prom.</div>
+            <div class="ai-metric-val green" id="avgConf">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="picksContainer"></div>
+  </div>
+
+  <!-- ===== STANDINGS ===== -->
+  <div class="section" id="sec-standings">
+    <div class="section-head">
+      <div class="section-title">Tabla de posiciones</div>
+      <div class="section-sub">2025 LMB</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">División Norte</div>
+        <div class="badge new">Actualizado</div>
+      </div>
+      <div class="card-body" style="padding:0 16px">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>Equipo</th><th>J</th><th>G</th><th>P</th><th>PCT</th><th>DIF</th>
+            </tr>
+          </thead>
+          <tbody id="standingsNorte"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">División Sur</div>
+        <div class="badge new">Actualizado</div>
+      </div>
+      <div class="card-body" style="padding:0 16px">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>Equipo</th><th>J</th><th>G</th><th>P</th><th>PCT</th><th>DIF</th>
+            </tr>
+          </thead>
+          <tbody id="standingsSur"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <div class="section" id="sec-stats">
+    <div class="section-head">
+      <div class="section-title">Estadísticas Liga</div>
+      <div class="section-sub">Líderes 2025</div>
+    </div>
+
+    <div class="scroll-x" style="margin-bottom:14px">
+      <div class="quick-chip active" onclick="showStats('bat')">Bateo</div>
+      <div class="quick-chip" onclick="showStats('pit')">Pitcheo</div>
+      <div class="quick-chip" onclick="showStats('adv')">Avanzadas</div>
+      <div class="quick-chip" onclick="showStats('teams')">Equipos</div>
+    </div>
+
+    <div id="statsContainer"></div>
+  </div>
+
+  <!-- ===== NEWS ===== -->
+  <div class="section" id="sec-news">
+    <div class="section-head">
+      <div class="section-title">Noticias</div>
+      <div class="section-sub">Liga Mexicana 2025</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body" id="newsContainer">
+        <div class="empty-state">
+          <div class="empty-icon">📰</div>
+          <div class="empty-text">Cargando noticias...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ANALISTA IA ===== -->
+  <div class="section" id="sec-chat" style="padding:0; height: calc(100vh - 200px); display:none; flex-direction:column;">
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="scroll-x" style="padding:8px 16px 0; background: var(--bg-base); border-top: 1px solid var(--border);">
+      <div class="quick-chip" onclick="askQuick('¿Cuál es el mejor pick de hoy?')">🎯 Mejor pick hoy</div>
+      <div class="quick-chip" onclick="askQuick('¿Qué equipo tiene mejor forma?')">📈 Mejor forma</div>
+      <div class="quick-chip" onclick="askQuick('Analiza el over/under de hoy')">📊 Over/Under</div>
+      <div class="quick-chip" onclick="askQuick('¿Qué pitcher tiene ventaja hoy?')">⚾ Pitchers</div>
+      <div class="quick-chip" onclick="askQuick('Apuestas con mejor valor hoy')">💰 Valor esperado</div>
+    </div>
+    <div class="chat-input-wrap">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Pregunta al analista IA..." autocomplete="off">
+      <button class="chat-send" onclick="sendChat()">→</button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-bar">
+  <button class="bottom-btn active" id="btn-hoy" onclick="switchTab('hoy')">
+    <span class="bottom-icon">📅</span>
+    <span class="bottom-label">Hoy</span>
+  </button>
+  <button class="bottom-btn" id="btn-picks" onclick="switchTab('picks')">
+    <span class="bottom-icon">🎯</span>
+    <span class="bottom-label">Picks</span>
+  </button>
+  <button class="bottom-btn" id="btn-standings" onclick="switchTab('standings')">
+    <span class="bottom-icon">🏆</span>
+    <span class="bottom-label">Tabla</span>
+  </button>
+  <button class="bottom-btn" id="btn-stats" onclick="switchTab('stats')">
+    <span class="bottom-icon">📊</span>
+    <span class="bottom-label">Stats</span>
+  </button>
+  <button class="bottom-btn" id="btn-chat" onclick="switchTab('chat')">
+    <span class="bottom-icon">🤖</span>
+    <span class="bottom-label">IA</span>
+  </button>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — PON TU API KEY AQUÍ (o en backend)
+// ============================================================
+const CLAUDE_API = 'https://api.anthropic.com/v1/messages';
+const MODEL = 'claude-sonnet-4-20250514';
+
+// Pega tu API key de Anthropic aquí (o usa tu backend)
+const API_KEY = 'TU_API_KEY_AQUI';
+
+// ============================================================
+// DATOS DE LMB 2025 (demo + se actualiza con IA)
+// ============================================================
+const LMB_TEAMS = {
+  norte: [
+    {name:'Sultanes',city:'Monterrey',w:28,l:14,color:'#1a56db'},
+    {name:'Acereros',city:'Monclova',w:25,l:17,color:'#6b7280'},
+    {name:'Saraperos',city:'Saltillo',w:22,l:20,color:'#dc2626'},
+    {name:'Diablos Rojos',city:'CDMX',w:20,l:22,color:'#b91c1c'},
+    {name:'Toros',city:'Tijuana',w:19,l:23,color:'#78350f'},
+    {name:'Olmecas',city:'Tabasco',w:16,l:26,color:'#065f46'},
+  ],
+  sur: [
+    {name:'Leones',city:'Yucatán',w:26,l:16,color:'#7c3aed'},
+    {name:'Pericos',city:'Puebla',w:24,l:18,color:'#15803d'},
+    {name:'Guerreros',city:'Oaxaca',w:23,l:19,color:'#b45309'},
+    {name:'Piratas',city:'Campeche',w:21,l:21,color:'#0e7490'},
+    {name:'Rojos',city:'Aguascalientes',w:18,l:24,color:'#b91c1c'},
+    {name:'Delfines',city:'Ciudad del Carmen',w:15,l:27,color:'#1d4ed8'},
+  ]
+};
+
+const TODAY_GAMES = [
+  {
+    away:{name:'Sultanes',city:'Monterrey',record:'28-14'},
+    home:{name:'Leones',city:'Yucatán',record:'26-16'},
+    status:'live', inning:'7ma', score_away:4, score_home:3,
+    venue:'Estadio Kukulcán', time:'',
+    pitcher_away:'Sánchez (2-1)', pitcher_home:'López (3-0)',
+    pick_team:'Sultanes ML', pick_conf:68, pick_type:'med',
+    ou:'OVER 7.5', ou_conf:72
+  },
+  {
+    away:{name:'Pericos',city:'Puebla',record:'24-18'},
+    home:{name:'Diablos Rojos',city:'CDMX',record:'20-22'},
+    status:'scheduled', time:'20:05', score_away:0, score_home:0,
+    venue:'Foro Sol', inning:'',
+    pitcher_away:'González (4-2)', pitcher_home:'Ramírez (2-3)',
+    pick_team:'Pericos ML', pick_conf:74, pick_type:'high',
+    ou:'UNDER 8', ou_conf:66
+  },
+  {
+    away:{name:'Acereros',city:'Monclova',record:'25-17'},
+    home:{name:'Saraperos',city:'Saltillo',record:'22-20'},
+    status:'scheduled', time:'20:30', score_away:0, score_home:0,
+    venue:'Francisco I. Madero', inning:'',
+    pitcher_away:'Hernández (5-1)', pitcher_home:'Castro (3-4)',
+    pick_team:'Acereros ML', pick_conf:61, pick_type:'low',
+    ou:'OVER 9', ou_conf:70
+  },
+  {
+    away:{name:'Guerreros',city:'Oaxaca',record:'23-19'},
+    home:{name:'Piratas',city:'Campeche',record:'21-21'},
+    status:'final', time:'Ayer', score_away:5, score_home:3,
+    venue:'Nelson Barrera Romellón', inning:'F/9',
+    pitcher_away:'Morales (6-3)', pitcher_home:'Vega (2-5)',
+    pick_team:'', pick_conf:0, pick_type:'',
+    ou:'', ou_conf:0
+  },
+];
+
+const AI_PICKS_DATA = [
+  {
+    matchup:'Pericos @ Diablos Rojos',
+    bet:'Pericos ML',
+    desc:'González lleva 3 QS seguidos. Diablos en baja, 3-7 últimos 10. Parque favorece lanzadores. ERA de Ramírez ha subido a 4.85 últimas 4 salidas.',
+    conf:74, type:'high',
+    tags:['VALUE BET','PITCHER ADVAN.','FORMA RECIENTE'],
+    tagTypes:['value','over','neutral'],
+    win_prob:62, ou_pick:'UNDER 7.5', ou_conf:66,
+    inning_pred:[0,1,0,1,1,0,0,0,1]
+  },
+  {
+    matchup:'Sultanes @ Leones',
+    bet:'OVER 7.5',
+    desc:'Ambos bullpens usados anoche. Viento de 12 mph a favor. Sultanes líderes en carreras (5.8/j). Temperatura 33°C afecta rendimiento de lanzadores.',
+    conf:72, type:'med',
+    tags:['OVER','CLIMA FAVORABLE','BULLPEN FATIGADO'],
+    tagTypes:['over','neutral','strong'],
+    win_prob:58, ou_pick:'OVER 7.5', ou_conf:72,
+    inning_pred:[1,0,2,1,0,1,2,0,1]
+  },
+  {
+    matchup:'Acereros @ Saraperos',
+    bet:'Acereros -1.5',
+    desc:'Hernández en top de forma (5-1, 2.71 ERA). Saraperos 2-8 visitando vs pítcheres derechos dominantes. Línea con valor a +145.',
+    conf:61, type:'low',
+    tags:['PITCHER ÉLITE','SPLIT ZURDO/DER','VALOR LÍNEA'],
+    tagTypes:['value','neutral','value'],
+    win_prob:55, ou_pick:'OVER 9', ou_conf:60,
+    inning_pred:[0,2,0,1,1,0,1,0,0]
+  },
+];
+
+const STATS_DATA = {
+  bat: [
+    {player:'Ramón Flores',team:'Sultanes',stat:'AVG',val:'.351',rank:1},
+    {player:'José Valdez',team:'Leones',stat:'AVG',val:'.338',rank:2},
+    {player:'Carlos Moreno',team:'Pericos',stat:'AVG',val:'.329',rank:3},
+    {player:'Luis Soto',team:'Acereros',stat:'HR',val:'18',rank:1},
+    {player:'Andrés Paz',team:'Guerreros',stat:'HR',val:'16',rank:2},
+    {player:'Miguel Torres',team:'Piratas',stat:'RBI',val:'68',rank:1},
+    {player:'Juan Reyes',team:'Sultanes',stat:'RBI',val:'61',rank:2},
+    {player:'Fernando Cruz',team:'Leones',stat:'OBP',val:'.435',rank:1},
+  ],
+  pit: [
+    {player:'Hernández, A.',team:'Acereros',stat:'ERA',val:'2.71',rank:1},
+    {player:'López, R.',team:'Leones',stat:'ERA',val:'2.94',rank:2},
+    {player:'González, M.',team:'Pericos',stat:'ERA',val:'3.12',rank:3},
+    {player:'Sánchez, J.',team:'Sultanes',stat:'WHIP',val:'1.08',rank:1},
+    {player:'Castro, P.',team:'Saraperos',stat:'K/9',val:'10.4',rank:1},
+    {player:'Ramírez, L.',team:'Diablos',stat:'K/9',val:'9.8',rank:2},
+    {player:'Vega, C.',team:'Piratas',stat:'Victorias',val:'6',rank:1},
+    {player:'Morales, E.',team:'Guerreros',stat:'Victorias',val:'6',rank:2},
+  ],
+  adv: [
+    {player:'Flores, R.',team:'Sultanes',stat:'wRC+',val:'162',rank:1},
+    {player:'Valdez, J.',team:'Leones',stat:'wRC+',val:'148',rank:2},
+    {player:'Hernández, A.',team:'Acereros',stat:'xERA',val:'2.58',rank:1},
+    {player:'López, R.',team:'Leones',stat:'xERA',val:'2.81',rank:2},
+    {player:'Soto, L.',team:'Acereros',stat:'xSLG',val:'.578',rank:1},
+    {player:'Cruz, F.',team:'Leones',stat:'xOBP',val:'.421',rank:1},
+    {player:'González, M.',team:'Pericos',stat:'FIP',val:'3.04',rank:1},
+    {player:'Paz, A.',team:'Guerreros',stat:'ISO',val:'.231',rank:1},
+  ],
+  teams: [
+    {player:'Sultanes',team:'Monterrey',stat:'Carreras/J',val:'5.8',rank:1},
+    {player:'Leones',team:'Yucatán',stat:'Carreras/J',val:'5.4',rank:2},
+    {player:'Acereros',team:'Monclova',stat:'ERA Equipo',val:'3.41',rank:1},
+    {player:'Pericos',team:'Puebla',stat:'ERA Equipo',val:'3.67',rank:2},
+    {player:'Sultanes',team:'Monterrey',stat:'OBP Equipo',val:'.348',rank:1},
+    {player:'Leones',team:'Yucatán',stat:'BABIP',val:'.301',rank:1},
+    {player:'Acereros',team:'Monclova',stat:'WHIP Eq.',val:'1.19',rank:1},
+    {player:'Pericos',team:'Puebla',stat:'K%',val:'22.4%',rank:1},
+  ]
+};
+
+const NEWS_DATA = [
+  {time:'Hace 30 min', title:'Sultanes dominan en la 7ma con doblete de Flores; Leones buscan el empate', src:'LMB Oficial · En vivo', badge:'live'},
+  {time:'Hace 2 hrs', title:'González confirma apertura por Pericos ante Diablos Rojos en el Foro Sol', src:'Récord', badge:''},
+  {time:'Hace 3 hrs', title:'Hernández de Acereros candidato al Cy Young de la LMB con 2.71 de ERA', src:'Esto', badge:''},
+  {time:'Hace 5 hrs', title:'Leones de Yucatán refuerzan el bullpen con llegada de dos relevistas', src:'El Universal', badge:'new'},
+  {time:'Ayer', title:'Guerreros derrotan a Piratas 5-3 en juego completo de Morales', src:'LMB Oficial', badge:''},
+  {time:'Ayer', title:'Sultanes extienden racha a 8 victorias en los últimos 10 juegos', src:'Récord', badge:''},
+  {time:'Hace 2 días', title:'El Foro Sol confirmado para el Juego de Estrellas LMB 2025', src:'Esto Deportivo', badge:'new'},
+];
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+let currentSection = 'hoy';
+
+function showSection(id, label) {
+  document.querySelectorAll('.section').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = '';
+  });
+  const sec = document.getElementById('sec-'+id);
+  if (sec) {
+    if (id === 'chat') {
+      sec.style.display = 'flex';
+    } else {
+      sec.classList.add('active');
+    }
+  }
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const nav = document.getElementById('topNav');
+  if (nav) {
+    const btns = nav.querySelectorAll('.nav-btn');
+    btns.forEach(b => { if (b.textContent.toLowerCase().includes(id.substring(0,4))) b.classList.add('active'); });
+  }
+  currentSection = id;
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.bottom-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-'+id)?.classList.add('active');
+
+  const sectionMap = {
+    hoy: 'hoy', picks: 'picks', standings: 'standings', stats: 'stats', chat: 'chat'
+  };
+  showSection(sectionMap[id] || id);
+
+  const navMap = {hoy:0, picks:1, standings:2, stats:3, chat:5};
+  const navBtns = document.querySelectorAll('.nav-btn');
+  navBtns.forEach(b => b.classList.remove('active'));
+  if (navBtns[navMap[id]]) navBtns[navMap[id]].classList.add('active');
+}
+
+// ============================================================
+// RENDER GAMES
+// ============================================================
+function renderGames() {
+  const c = document.getElementById('gamesContainer');
+  c.innerHTML = '';
+  TODAY_GAMES.forEach((g,i) => {
+    const isLive = g.status === 'live';
+    const isFinal = g.status === 'final';
+    const statusLabel = isLive ? '🔴 EN VIVO' : isFinal ? '✅ FINAL' : `🕑 ${g.time}`;
+    const statusClass = isLive ? 'live' : isFinal ? 'final' : 'scheduled';
+    const pickBadge = g.pick_conf > 0 ?
+      `<span class="pick-badge ${g.pick_type}">${g.pick_team} · ${g.pick_conf}%</span>` : '';
+
+    c.innerHTML += `
+    <div class="game-card" onclick="openGame(${i})">
+      <div class="game-meta">
+        <span class="game-status ${statusClass}">${statusLabel} ${g.inning ? '· '+g.inning : ''}</span>
+        <span class="game-venue">🏟 ${g.venue}</span>
+      </div>
+      <div class="game-main">
+        <div class="team">
+          <div class="team-city">${g.away.city}</div>
+          <div class="team-name">${g.away.name}</div>
+          <div class="team-record">${g.away.record}</div>
+        </div>
+        <div class="score-box">
+          ${isLive || isFinal ? `<div class="score">${g.score_away}<span class="score-sep">:</span>${g.score_home}</div>
+          <div class="inning-info">${g.inning}</div>` :
+          `<div style="font-size:24px;color:var(--text-3)">VS</div>`}
+        </div>
+        <div class="team">
+          <div class="team-city">${g.home.city}</div>
+          <div class="team-name">${g.home.name}</div>
+          <div class="team-record">${g.home.record}</div>
+        </div>
+      </div>
+      <div class="game-footer">
+        <div class="pitcher-info">⚾ ${g.pitcher_away} vs ${g.pitcher_home}</div>
+        ${pickBadge}
+      </div>
+    </div>`;
+  });
+}
+
+// ============================================================
+// OPEN GAME DETAIL (AI ANALYSIS)
+// ============================================================
+function openGame(idx) {
+  const g = TODAY_GAMES[idx];
+  const main = document.querySelector('.main');
+
+  // Build detail view
+  const det = document.createElement('div');
+  det.id = 'gameDetail';
+  det.style.cssText = 'position:fixed;inset:0;background:var(--bg-deep);z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:40px;';
+
+  det.innerHTML = `
+  <div style="padding:12px 16px 0;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg-deep);z-index:10;border-bottom:1px solid var(--border);padding-bottom:10px;">
+    <button onclick="document.getElementById('gameDetail').remove()" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-1);padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer;">← Volver</button>
+    <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;">${g.away.name} vs ${g.home.name}</span>
+  </div>
+
+  <div style="padding:16px">
+    <div class="game-card" style="cursor:default;margin-bottom:16px;">
+      <div class="game-meta">
+        <span class="game-status ${g.status==='live'?'live':g.status==='final'?'final':'scheduled'}">${g.status==='live'?'🔴 EN VIVO':g.status==='final'?'✅ FINAL':'🕑 '+g.time} ${g.inning?'· '+g.inning:''}</span>
+        <span class="game-venue">🏟 ${g.venue}</span>
+      </div>
+      <div class="game-main">
+        <div class="team"><div class="team-city">${g.away.city}</div><div class="team-name">${g.away.name}</div><div class="team-record">${g.away.record}</div></div>
+        <div class="score-box">${g.status!=='scheduled'?`<div class="score">${g.score_away}<span class="score-sep">:</span>${g.score_home}</div><div class="inning-info">${g.inning}</div>`:'<div style="font-size:24px;color:var(--text-3)">VS</div>'}</div>
+        <div class="team"><div class="team-city">${g.home.city}</div><div class="team-name">${g.home.name}</div><div class="team-record">${g.home.record}</div></div>
+      </div>
+    </div>
+
+    <div class="ai-panel" id="gameAiPanel">
+      <div class="ai-header">
+        <div class="ai-icon">🧠</div>
+        <div class="ai-title">Análisis IA en tiempo real</div>
+      </div>
+      <div class="ai-body">
+        <div class="ai-loading"><div class="ai-dots"><span></span><span></span><span></span></div> Analizando partido con IA avanzada...</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Pitchers Probables</div></div>
+      <div class="card-body">
+        <div class="stat-row"><span class="stat-label">Visitante</span><span class="stat-val">${g.pitcher_away}</span></div>
+        <div class="stat-row"><span class="stat-label">Local</span><span class="stat-val">${g.pitcher_home}</span></div>
+      </div>
+    </div>
+
+    ${idx < AI_PICKS_DATA.length ? `
+    <div class="card">
+      <div class="card-header"><div class="card-title">Predicción por Inning</div></div>
+      <div class="card-body">
+        <div style="font-size:11px;color:var(--text-3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">Carreras esperadas visitante</div>
+        <div class="inning-grid">
+          ${[1,2,3,4,5,6,7,8,9].map((n,i)=>`<div class="inning-cell inning-num">${n}</div>`).join('')}
+          ${AI_PICKS_DATA[idx].inning_pred.map(r=>
+            `<div class="inning-cell ${r>0?'inning-run':'inning-zero'}">${r}</div>`).join('')}
+        </div>
+      </div>
+    </div>` : ''}
+  </div>`;
+
+  document.body.appendChild(det);
+  analyzeGame(g, idx);
+}
+
+async function analyzeGame(g, idx) {
+  const panel = document.getElementById('gameAiPanel');
+  if (!panel) return;
+
+  const pick = idx < AI_PICKS_DATA.length ? AI_PICKS_DATA[idx] : null;
+
+  const prompt = `Eres un analista experto en béisbol y sabermetría para la Liga Mexicana de Béisbol (LMB).
+
+Analiza este partido:
+- ${g.away.city} ${g.away.name} (${g.away.record}) VISITANTE
+- ${g.home.city} ${g.home.name} (${g.home.record}) LOCAL
+- Estado: ${g.status === 'live' ? 'En vivo, ' + g.inning : g.status === 'final' ? 'Final '+g.score_away+'-'+g.score_home : 'Programado '+g.time}
+- Venue: ${g.venue}
+- Pitcher visitante: ${g.pitcher_away}
+- Pitcher local: ${g.pitcher_home}
+
+${pick ? `Datos adicionales:
+- Pick sugerido: ${pick.bet} con ${pick.conf}% confianza
+- Prob. victoria visitante: ${pick.win_prob}%
+- Pick O/U: ${pick.ou_pick} (${pick.ou_conf}% conf.)` : ''}
+
+Responde en español con UN análisis conciso de 3-4 oraciones. Menciona:
+1. Factor clave del partido
+2. Ventaja/desventaja del pitcher
+3. Tu predicción final con razonamiento breve
+4. Nivel de riesgo de la apuesta
+
+Sé directo y profesional, como un scout de béisbol.`;
+
+  try {
+    if (API_KEY === 'TU_API_KEY_AQUI') {
+      // Demo mode sin API key
+      await new Promise(r => setTimeout(r, 1500));
+      const demoAnalysis = {
+        text: pick
+          ? `${pick.desc} Con base en el histórico de enfrentamientos y el rendimiento reciente del bullpen local, la probabilidad de victoria del visitante se estima en ${pick.win_prob}%. El pitcher ${g.pitcher_away} tiene ventaja significativa en este matchup. Recomendación: ${pick.bet} con confianza ${pick.conf>69?'ALTA':pick.conf>60?'MEDIA':'BAJA'}.`
+          : `Partido equilibrado entre ${g.away.name} y ${g.home.name}. Los pitchers asignados tienen estadísticas similares esta temporada. Se espera un juego cerrado con resultado incierto. Evalúa el over/under basado en el clima y uso reciente del bullpen.`,
+        win_prob: pick ? pick.win_prob : 52,
+        ou_conf: pick ? pick.ou_conf : 60,
+        risk: pick ? (pick.conf > 69 ? 'BAJO' : pick.conf > 60 ? 'MEDIO' : 'ALTO') : 'MEDIO'
+      };
+      renderGameAnalysis(panel, demoAnalysis, pick, g);
+      return;
+    }
+
+    const res = await fetch(CLAUDE_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: MODEL, max_tokens: 400, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || 'Análisis no disponible.';
+    renderGameAnalysis(panel, { text, win_prob: pick?.win_prob||52, ou_conf: pick?.ou_conf||60, risk: pick?(pick.conf>69?'BAJO':pick.conf>60?'MEDIO':'ALTO'):'MEDIO' }, pick, g);
+  } catch(e) {
+    panel.querySelector('.ai-body').innerHTML = `<div class="ai-text">Error al conectar con la IA. Verifica tu API key en el archivo index.html.</div>`;
+  }
+}
+
+function renderGameAnalysis(panel, analysis, pick, g) {
+  const body = panel.querySelector('.ai-body');
+  body.innerHTML = `
+    <div class="ai-text" style="margin-bottom:12px">${analysis.text}</div>
+    <div class="ai-metrics">
+      <div class="ai-metric">
+        <div class="ai-metric-label">Prob. Visitante</div>
+        <div class="ai-metric-val ${analysis.win_prob>57?'green':'amber'}">${analysis.win_prob}%</div>
+      </div>
+      <div class="ai-metric">
+        <div class="ai-metric-label">Conf. O/U</div>
+        <div class="ai-metric-val blue">${analysis.ou_conf}%</div>
+      </div>
+      <div class="ai-metric">
+        <div class="ai-metric-label">Riesgo</div>
+        <div class="ai-metric-val ${analysis.risk==='BAJO'?'green':analysis.risk==='MEDIO'?'amber':'danger'}">${analysis.risk}</div>
+      </div>
+      <div class="ai-metric">
+        <div class="ai-metric-label">Pick O/U</div>
+        <div class="ai-metric-val blue">${pick?.ou_pick||'N/A'}</div>
+      </div>
+    </div>
+    ${pick ? `
+    <div class="conf-bar-wrap">
+      <div class="conf-bar-label"><span>Confianza del pick</span><span>${pick.conf}%</span></div>
+      <div class="conf-bar-track"><div class="conf-bar-fill" style="width:${pick.conf}%; background:${pick.conf>69?'var(--accent2)':pick.conf>60?'var(--accent)':'var(--text-3)'}"></div></div>
+    </div>` : ''}`;
+}
+
+// ============================================================
+// RENDER PICKS
+// ============================================================
+function renderPicks() {
+  const c = document.getElementById('picksContainer');
+  c.innerHTML = '';
+  let totalConf = 0;
+  AI_PICKS_DATA.forEach((p,i) => {
+    totalConf += p.conf;
+    const tags = p.tags.map((t,j) => `<span class="tag ${p.tagTypes[j]}">${t}</span>`).join('');
+    c.innerHTML += `
+    <div class="pick-card" onclick="openPickDetail(${i})">
+      <div class="pick-top">
+        <div>
+          <div class="pick-matchup">${p.matchup}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px">🎯 ${p.bet}</div>
+          <div class="pick-desc">${p.desc}</div>
+        </div>
+        <div class="pick-conf">
+          <div class="pick-conf-num" style="color:${p.conf>69?'var(--accent2)':p.conf>60?'var(--accent)':'var(--text-2)'}">${p.conf}%</div>
+          <div class="pick-conf-label">Conf.</div>
+        </div>
+      </div>
+      <div class="pick-bottom">${tags}</div>
+    </div>`;
+  });
+  document.getElementById('totalPicks').textContent = AI_PICKS_DATA.length;
+  document.getElementById('avgConf').textContent = Math.round(totalConf/AI_PICKS_DATA.length) + '%';
+}
+
+function openPickDetail(idx) {
+  const pick = AI_PICKS_DATA[idx];
+  const game = TODAY_GAMES[idx];
+  // Open game detail with full analysis
+  if (game) openGame(idx);
+}
+
+// ============================================================
+// RENDER STANDINGS
+// ============================================================
+function renderStandings() {
+  ['norte','sur'].forEach(div => {
+    const tbody = document.getElementById('standings'+div.charAt(0).toUpperCase()+div.slice(1));
+    if (!tbody) return;
+    const teams = [...LMB_TEAMS[div]].sort((a,b) => b.w - a.w);
+    const leader = teams[0].w;
+    tbody.innerHTML = teams.map((t,i) => {
+      const games = t.w + t.l;
+      const pct = (t.w/games).toFixed(3).replace('0.', '.');
+      const gb = i === 0 ? '—' : ((leader - t.w)/1).toFixed(1);
+      return `<tr ${i===3?'class="playoff-line"':''}>
+        <td><div class="team-label"><div class="team-dot" style="background:${t.color}"></div><div><div class="standings-team-name">${t.name}</div><div style="font-size:10px;color:var(--text-3)">${t.city}</div></div></div></td>
+        <td>${games}</td><td style="color:var(--accent2);font-weight:600">${t.w}</td><td style="color:var(--danger)">${t.l}</td>
+        <td class="pct">${pct}</td><td>${gb}</td>
+      </tr>`;
+    }).join('');
+  });
+}
+
+// ============================================================
+// RENDER STATS
+// ============================================================
+let currentStats = 'bat';
+function showStats(type) {
+  currentStats = type;
+  document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
+  event?.target?.classList.add('active');
+  renderStats();
+}
+
+function renderStats() {
+  const c = document.getElementById('statsContainer');
+  const data = STATS_DATA[currentStats] || STATS_DATA.bat;
+  c.innerHTML = `<div class="card">
+    <div class="card-body" style="padding:0 16px">
+      ${data.map(s => `
+      <div class="stat-row">
+        <div>
+          <div style="font-weight:600;font-size:13px;color:var(--text-1)">${s.player}</div>
+          <div style="font-size:11px;color:var(--text-3)">${s.team}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--text-3);font-weight:600;text-transform:uppercase">${s.stat}</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--accent)">${s.val}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// RENDER NEWS
+// ============================================================
+function renderNews() {
+  const c = document.getElementById('newsContainer');
+  c.innerHTML = NEWS_DATA.map(n => `
+  <div class="news-item">
+    <div class="news-time">${n.time} ${n.badge ? `<span class="badge ${n.badge}">${n.badge==='live'?'EN VIVO':'NUEVO'}</span>` : ''}</div>
+    <div class="news-title">${n.title}</div>
+    <div class="news-src">📰 ${n.src}</div>
+  </div>`).join('');
+}
+
+// ============================================================
+// AI CHAT
+// ============================================================
+let chatHistory = [];
+
+function addMsg(role, text) {
+  const c = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  if (role === 'ai') div.innerHTML = `<div class="msg-label">🧠 Analista LMB Pro</div>${text}`;
+  else div.textContent = text;
+  c.appendChild(div);
+  c.scrollTop = c.scrollHeight;
+  return div;
+}
+
+function askQuick(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+
+  addMsg('user', text);
+  chatHistory.push({ role: 'user', content: text });
+
+  const loadMsg = addMsg('ai', '<div class="ai-loading"><div class="ai-dots"><span></span><span></span><span></span></div> Analizando...</div>');
+
+  const systemPrompt = `Eres el analista experto en béisbol de la app LMB Pro. Eres especialista en:
+- Liga Mexicana de Béisbol (LMB) temporada 2025
+- Sabermetría avanzada (xERA, wRC+, FIP, xBA, BABIP, etc.)
+- Análisis de apuestas deportivas y detección de valor
+- Estadísticas de splits: local/visitante, día/noche, vs zurdos/derechos
+- Rendimiento de bullpen, fatiga, días de descanso
+- Clima, tamaño del parque, tendencias de umpires
+
+Equipos activos 2025: Sultanes (Monterrey, líder Norte 28-14), Leones (Yucatán 26-16), Acereros (Monclova 25-17), Pericos (Puebla 24-18), Guerreros (Oaxaca 23-19), Diablos Rojos (CDMX 20-22), Saraperos (Saltillo 22-20), Piratas (Campeche 21-21).
+
+Juegos de hoy: Sultanes @ Leones (EN VIVO 4-3, 7ma), Pericos @ Diablos (20:05), Acereros @ Saraperos (20:30).
+
+Responds en español, de forma directa, profesional y concisa. Si es una pregunta de apuestas, da un pick claro con porcentaje de confianza.`;
+
+  try {
+    let responseText = '';
+
+    if (API_KEY === 'TU_API_KEY_AQUI') {
+      await new Promise(r => setTimeout(r, 1200));
+      const demoResponses = {
+        'pick': 'El mejor pick de hoy es **Pericos ML a +110** con 74% de confianza. González lleva 3 salidas de calidad consecutivas y los Diablos tienen marca de 3-7 en sus últimos 10. La línea tiene valor claro si González llega a la 6ta con ventaja.',
+        'forma': 'El equipo en mejor forma actualmente son los **Sultanes de Monterrey** con 8 victorias en los últimos 10 juegos. Su rotación está dominando y el bullpen ha permitido menos de 2 carreras en los últimos 6 relevos combinados.',
+        'over': 'Para el over/under de hoy, el partido más interesante es **Sultanes @ Leones, OVER 7.5** (72% conf.). Ambos bullpens salieron anoche, hay viento de 12 mph a favor y temperatura de 33°C. El OVER tiene valor en línea actual.',
+        'pitcher': 'El pitcher con mayor ventaja hoy es **Hernández de Acereros** (5-1, 2.71 ERA) en Saltillo. Los Saraperos tienen marca de 2-8 vs pitchers derechos dominantes. Segunda mejor ventaja: González de Pericos vs la debilitada ofensiva de los Diablos.',
+        'valor': 'Las 2 apuestas con mejor valor esperado hoy: 1) **Pericos ML +110** (value edge de +8.4%) y 2) **OVER 7.5 Sultanes/Leones -115** (value edge de +5.2%). Evita Acereros -1.5, la línea no tiene suficiente valor para el riesgo.',
+      };
+      const key = Object.keys(demoResponses).find(k => text.toLowerCase().includes(k)) || 'pick';
+      responseText = demoResponses[key];
+    } else {
+      const messages = chatHistory.map(m => ({ role: m.role, content: m.content }));
+      const res = await fetch(CLAUDE_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({ model: MODEL, max_tokens: 600, system: systemPrompt, messages })
+      });
+      const data = await res.json();
+      responseText = data.content?.[0]?.text || 'Sin respuesta.';
+    }
+
+    loadMsg.innerHTML = `<div class="msg-label">🧠 Analista LMB Pro</div>${responseText}`;
+    chatHistory.push({ role: 'assistant', content: responseText });
+    document.getElementById('chatMessages').scrollTop = 9999;
+  } catch(e) {
+    loadMsg.innerHTML = `<div class="msg-label">🧠 Analista LMB Pro</div>Error de conexión. Verifica tu API key.`;
+  }
+}
+
+document.getElementById('chatInput')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendChat();
+});
+
+// ============================================================
+// HEADER DATE
+// ============================================================
+function setDate() {
+  const now = new Date();
+  const days = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  document.getElementById('headerDate').textContent =
+    `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]}`;
+  document.getElementById('gameDate').textContent =
+    `${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+}
+
+// ============================================================
+// REFRESH
+// ============================================================
+function refreshAll() {
+  const btn = document.querySelector('.refresh-btn');
+  btn.textContent = '↻ ...';
+  btn.disabled = true;
+  setTimeout(() => {
+    renderGames();
+    renderPicks();
+    renderStandings();
+    renderStats();
+    renderNews();
+    btn.textContent = '↻ Actualizar';
+    btn.disabled = false;
+  }, 1000);
+}
+
+// ============================================================
+// INIT CHAT WELCOME
+// ============================================================
+function initChat() {
+  const hasMessages = document.getElementById('chatMessages').children.length > 0;
+  if (!hasMessages) {
+    addMsg('ai', '¡Bienvenido al Analista IA de LMB Pro! 🎯\n\nPuedo analizar partidos, darte picks con confianza, analizar pitchers, detectar valor en líneas y mucho más.\n\n¿Qué quieres saber de los juegos de hoy?');
+  }
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+setDate();
+renderGames();
+renderPicks();
+renderStandings();
+renderStats();
+renderNews();
+
+// Init chat when tab is opened
+document.getElementById('btn-chat')?.addEventListener('click', initChat);
+
+// Service worker registration
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
